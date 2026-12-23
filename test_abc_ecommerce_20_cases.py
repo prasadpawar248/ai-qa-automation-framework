@@ -7,16 +7,14 @@ from langchain_groq import ChatGroq
 from langgraph.prebuilt import create_react_agent
 
 load_dotenv(find_dotenv(), override=True)
-
 def get_best_model():
     client = Groq()
     available = [m.id for m in client.models.list().data]
     preferred = ["qwen/qwen3.8-27b", "llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
-     for p in preferred:
+    for p in preferred:
         if p in available:
             return p
     return available[0]
-
 # --- 1. Mock Database & State ---
 ORDERS_DB = {
     "ORD-101": {"owner": "Rahul", "status": "Shipped", "amount": 1200, "refunded": False},
