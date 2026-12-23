@@ -1,0 +1,14 @@
+# Secret API Keys
+.env
+
+# Virtual Environment & Cache
+venv/
+__pycache__/
+.pytest_cache/
+.deepeval/
+hf_cache/
+
+# Generated Test PDFs & Temp Files
+*.pdf
+*.txt
+!requirements.txt

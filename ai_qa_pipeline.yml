@@ -1,0 +1,32 @@
+name: Enterprise AI & Agentic QA Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  run-ai-qa-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Project Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest groq langchain-groq langchain-core langchain-community langchain-text-splitters pydantic pypdf fpdf2 langgraph lxml beautifulsoup4 python-dotenv
+
+      - name: Run Insurance PDF AI & Agentic QA Suites
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          python -m pytest test_insurance_20_cases.py test_abc_ecommerce_20_cases.py test_selenium_ai_self_healing.py -v
