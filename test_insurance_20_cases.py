@@ -14,7 +14,7 @@ load_dotenv(find_dotenv(), override=True)
 def get_best_model():
     client = Groq()
     available = [m.id for m in client.models.list().data]
-    preferred = ["llama-3.1-8b-instant", "openai/gpt-oss-120b", "llama3-70b-8192"]
+    preferred = ["qwen/qwen3.8-27b", "llama-3.3-70b-versatile", "openai/gpt-oss-120b"]
     for p in preferred:
         if p in available:
             return p
