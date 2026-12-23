@@ -1,3 +1,5 @@
+![AI QA Pipeline](https://github.com)
+
 # 🚀 Enterprise AI, LLM & Agentic QA Automation Framework
 
 An end-to-end automated Quality Assurance framework designed to test **RAG Pipelines, Agentic AI Workflows, Structured JSON Extraction, OWASP LLM Security, and AI-Powered Selenium Self-Healing Locators** using **Python, Pytest, DeepEval, LangChain, LangGraph, and Pydantic**.
